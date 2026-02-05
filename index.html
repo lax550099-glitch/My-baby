@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Valentine's Surprise ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin:0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow:hidden;
+      background: #000;
+      color:white;
+      text-align:center;
+      height:100vh;
+    }
+
+    .screen {
+      position:absolute;
+      top:0; left:0; width:100%; height:100%;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      transition:opacity 0.8s ease-in-out;
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* First Page Background */
+    #introScreen {
+      background: radial-gradient(circle at top, #2d004d, #000);
+    }
+
+    /* Second Page Background (Kruthik's Photo) */
+    #mainScreen {
+      /* Added a darker overlay so text is readable over the photo */
+      background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://i.ibb.co/6R2MdyvV/1000082465.jpg');
+    }
+
+    .screen.hidden { opacity:0; pointer-events:none; }
+
+    h1 { font-size:38px; margin-bottom:20px; text-shadow:0 0 15px hotpink; }
+
+    .coupleImage {
+      width:80%;
+      max-width:300px;
+      border-radius:20px;
+      box-shadow:0 0 30px hotpink;
+      border: 4px solid white;
+      margin-bottom: 25px;
+    }
+
+    button {
+      padding:15px 40px;
+      font-size:22px;
+      border:none;
+      border-radius:50px;
+      background: linear-gradient(45deg,#ff4d88,#ff1a75);
+      color:white;
+      cursor:pointer;
+      box-shadow:0 0 20px hotpink;
+      animation:pulse 1.5s infinite;
+      z-index: 100;
+    }
+    
+    @keyframes pulse {0%{transform:scale(1);}50%{transform:scale(1.05);}100%{transform:scale(1);}}
+
+    .box {
+      background: rgba(0,0,0,0.7);
+      padding:20px;
+      border-radius:25px;
+      margin:15px;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,105,180,0.3);
+      max-width: 90%;
+      line-height: 1.6;
+    }
+
+    .proposal {
+      font-size: 1.3rem;
+      margin: 15px 0;
+      color: #ffb3d9;
+      font-weight: bold;
+      text-shadow: 0 0 5px black;
+    }
+
+    #loveMessage {
+      display:none;
+      font-size:26px;
+      color:#fff;
+      text-shadow:2px 2px 15px hotpink;
+      padding: 20px;
+    }
+
+    .heart { position:fixed; top:-10px; font-size:22px; animation:fall linear infinite; z-index: 10; }
+    @keyframes fall {0%{transform:translateY(-10vh);opacity:1;}100%{transform:translateY(110vh);opacity:0;}}
+  </style>
+</head>
+<body>
+
+<div class="screen" id="introScreen">
+  <img src="https://via.placeholder.com/300x400?text=Your+Couple+Photo" alt="Our Love" class="coupleImage">
+  <h1>Valentine's Day ❤️</h1>
+  <button onclick="showMain()">YES ❤️</button>
+</div>
+
+<div class="screen hidden" id="mainScreen">
+  <div class="box" id="mainBox">
+    <p>
+      Hey my love 🥰<br><br>
+      It’s incredible to think about how our journey began on Snapchat, and now we are <b>almost a year together</b>. Every chat, every snap, every little moment has filled my heart with so much happiness. Even though we haven’t met in person yet, it feels like I’ve known you forever. You are my <b>safe place</b> and my <b>dream come true</b> ❤️<br><br>
+      Every time you call me “nana,” I feel a joy that words can’t describe. You’ve made my world infinitely more beautiful. I love you so much, Kruthik ❤️.
+    </p>
+
+    <div class="proposal">
+      Ee ratri sakshiga…<br>naa jeevitham motham naa Valentine ga untava? 💍💞
+    </div>
+
+    <button onclick="playSong()">YES ❤️</button>
+  </div>
+
+  <div id="loveMessage">
+    🥹💖<br>
+    Ee YES naa jeevitham lo andamaina kshanam…<br>
+    Nuvvu naa kalalu nijam chesav 💞<br><br>
+    Forever yours,<br>
+    <b>Nana ❤️</b>
+  </div>
+  
+  <div id="player"></div>
+</div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+let player;
+function onYouTubeIframeAPIReady() {
+  player = new YT.Player('player', {
+    height:'0', width:'0',
+    videoId:'D_Fj8hGYzXc',
+    playerVars:{'autoplay':0,'loop':1,'playlist':'D_Fj8hGYzXc'}
+  });
+}
+
+function showMain(){
+  document.getElementById("introScreen").classList.add("hidden");
+  document.getElementById("mainScreen").classList.remove("hidden");
+}
+
+function playSong(){
+  document.getElementById("mainBox").style.display="none";
+  document.getElementById("loveMessage").style.display="block";
+  if(player && player.playVideo) player.playVideo();
+}
+
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="💖";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=(4+Math.random()*4)+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),8000);
+},300);
+</script>
+
+</body>
+</html>
